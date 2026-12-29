@@ -27,6 +27,8 @@ Production starts from calibrated, co-registered MODIS sinusoidal NetCDF tiles. 
 
 Validation covers 2020 event-level accuracy. The error is satellite AOD minus AERONET AOD; the expected-error envelope is `±(0.05 + 0.15 × AERONET AOD)`. No IMS screening is applied by default.
 
+AERONET values in the matchup table are derived from [AERONET](https://aeronet.gsfc.nasa.gov/) Version 3 Level 1.5 AOD, interpolated to 550 nm and averaged within ±30 min of the overpass; original AERONET files are not redistributed. Use of these values is subject to the [AERONET data usage policy](https://aeronet.gsfc.nasa.gov/new_web/data_usage.html).
+
 See [Usage](docs/USAGE.md) for input schemas, production commands, and full-table validation. See [Rights](RIGHTS.md) for licensing status.
 
 SEDLA files include pixels under cloud and over snow or ice, which should be screened before analysis; see [Cloud and snow/ice screening](docs/USAGE.md#cloud-and-snowice-screening). The validation table uses unscreened pixels: 82.1% of 54,577 matchups fall within the expected error. With screening, 85.0% of the remaining 50,536 matchups do. Fully cloud-covered scenes have no AERONET reference.
