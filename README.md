@@ -6,7 +6,7 @@ Code for ONNX inference, monthly product generation, validation of the 2020 SEDL
 
 - `production/`: inference from existing MODIS grid tiles and monthly NetCDF generation.
 - `validation/`: the complete 2020 matchup table, accuracy metrics, and product checks.
-- `examples/`: product reading, an input-manifest template, and annual-mean visualization.
+- `examples/`: product reading, cloud and snow/ice screening with MCD19A2, an input-manifest template, and annual-mean visualization.
 - `src/` and `tests/`: shared implementation and automated tests.
 
 ## Quick start
@@ -28,3 +28,5 @@ Production starts from calibrated, co-registered MODIS sinusoidal NetCDF tiles. 
 Validation covers 2020 event-level accuracy. The error is satellite AOD minus AERONET AOD; the expected-error envelope is `±(0.05 + 0.15 × AERONET AOD)`. No IMS screening is applied by default.
 
 See [Usage](docs/USAGE.md) for input schemas, production commands, and full-table validation. See [Rights](RIGHTS.md) for licensing status.
+
+SEDLA files include pixels under cloud and over snow or ice, which should be screened before analysis; see [Cloud and snow/ice screening](docs/USAGE.md#cloud-and-snowice-screening). The validation table uses unscreened pixels: 82.1% of 54,577 matchups fall within the expected error. With screening, 85.0% of the remaining 50,536 matchups do. Fully cloud-covered scenes have no AERONET reference.

@@ -73,6 +73,17 @@ uv run --no-sync python examples/render_annual_mean_thumbnail.py --input runs/an
 
 The reader masks fill values before scaling. IMS=0 remains valid. Optional `--ims-threshold 0.5` retains values strictly above the threshold. Annual means require the complete 2020 release and its manifests; aggregation proceeds from overpasses to days, months, and year, followed by 12 × 12 spatial downsampling. Missing periods are not treated as zero.
 
+## Cloud and snow/ice screening
+
+`examples/filter_cloud_snow.py` screens a SEDLA monthly file with the `AOD_QA` flags of [MCD19A2.061](https://doi.org/10.5067/MODIS/MCD19A2.061), which uses the same 1 km sinusoidal grid. Provide the MCD19A2 HDF files of the same tile and month, plus the adjacent days for overpasses near 00 UTC at month boundaries.
+
+```bash
+uv sync --frozen --extra release
+uv run --no-sync python examples/filter_cloud_snow.py /path/to/SEDLA.M202007.H27V05.001.nc --mcd19a2 /path/to/MCD19A2/h27v05 --output runs/SEDLA.M202007.H27V05.001.filtered.nc
+```
+
+Each overpass is paired with the nearest Terra layer within 10 minutes. Pixels with a clear cloud mask (bits 0–2 = `001`) over land (bits 3–4 = `00`) are retained; `--include-possibly-cloudy` also accepts cloud mask `010`. All other pixels, and overpasses without a matching Terra layer, are set to 65535 in AOD and IMS. Retained values and the file structure are unchanged. The command prints the number of matched overpasses and the retained fraction.
+
 ## Tests
 
 ```bash
